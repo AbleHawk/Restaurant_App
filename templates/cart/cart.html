@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>🛒 Ваш кошик</h2>
+
+    {% if items %}
+
+        <table class="table mt-3">
+            <thead>
+                <tr>
+                    <th>Страва</th>
+                    <th>Ціна</th>
+                    <th>Кількість</th>
+                    <th>Сума</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.dish.name }}</td>
+                    <td>{{ item.dish.price }} ₴</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.dish.price|floatformat:2|add:"0"|floatformat:2|default:item.dish.price }}</td>
+
+                    <td>
+                        <form method="post" action="{% url 'decrease_quantity' item.id %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button class="btn btn-sm btn-warning">-</button>
+                        </form>
+
+                        <form method="post" action="{% url 'add_to_cart' item.dish.id %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button class="btn btn-sm btn-success">+</button>
+                        </form>
+
+                        <form method="post" action="{% url 'remove_from_cart' item.id %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button class="btn btn-sm btn-danger">×</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h4 class="mt-3">💰 Разом: {{ total }} ₴</h4>
+
+        <a href="{% url 'checkout' %}" class="btn btn-primary mt-3">
+            Оформити замовлення
+        </a>
+
+    {% else %}
+        <p>Ваш кошик порожній 😔</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">🍔 Restaurant App</h1>
+
+<h2>🔥 Акції</h2>
+
+<div class="row">
+
+{% for dish in promo_dishes %}
+
+<div class="col-md-3 mb-4">
+
+    <div class="card">
+
+    <img src="{{ dish.image.url }}" class="card-img-top">
+
+    <div class="card-body">
+
+        <h5>{{ dish.name }}</h5>
+
+        <p>{{ dish.price }} ₴</p>
+
+        <a href="{% url 'dish_detail' dish.id %}"
+           class="btn btn-primary">
+
+            Детальніше
+
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<hr>
+
+<h2>🆕 Новинки</h2>
+
+<div class="row">
+
+{% for dish in new_dishes %}
+
+<div class="col-md-3 mb-4">
+
+    <div class="card">
+
+    <img src="{{ dish.image.url }}" class="card-img-top">
+
+    <div class="card-body">
+
+        <h5>{{ dish.name }}</h5>
+
+        <p>{{ dish.price }} ₴</p>
+
+        <a href="{% url 'dish_detail' dish.id %}"
+           class="btn btn-primary">
+
+            Детальніше
+
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

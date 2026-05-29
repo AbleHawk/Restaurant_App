@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>📦 Замовлення #{{ order.id }}</h1>
+
+<p><strong>Статус:</strong> {{ order.status }}</p>
+
+<p><strong>Адреса:</strong> {{ order.address }}</p>
+
+<p><strong>Телефон:</strong> {{ order.phone }}</p>
+
+<hr>
+
+<h3>🍔 Товари</h3>
+
+<ul class="list-group">
+
+    {% for item in order.items.all %}
+
+    <li class="list-group-item">
+
+        {{ item.dish.name }}
+        ×
+        {{ item.quantity }}
+
+        —
+        {{ item.price }} ₴
+
+    </li>
+
+    {% endfor %}
+
+</ul>
+
+<form method="post"
+      action="{% url 'reorder' order.id %}"
+      class="mt-3">
+
+    {% csrf_token %}
+
+    <button class="btn btn-success">
+        🔄 Повторити замовлення
+    </button>
+
+</form>
+
+{% endblock %}

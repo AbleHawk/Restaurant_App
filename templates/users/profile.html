@@ -1,0 +1,78 @@
+{# З цим дуже допоміг ГПТ #}
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">👤 Мій профіль</h2>
+
+    {% if user.profile.avatar %}
+        <img
+            src="{{ user.profile.avatar.url }}"
+            width="120"
+            height="120"
+            class="rounded-circle mb-3"
+            style="object-fit: cover;"
+        >
+    {% endif %}
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <h5>Ім'я користувача:</h5>
+            <p>{{ user.username }}</p>
+
+            <h5>Email:</h5>
+            <p>{{ user.email }}</p>
+
+            <h5>Телефон:</h5>
+            <p>{{ user.profile.phone }}</p>
+
+            <h5>Адреса:</h5>
+            <p>{{ user.profile.address }}</p>
+
+        </div>
+    </div>
+
+    <h3>✏️ Редагувати профіль</h3>
+
+    <form method="post" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label>Username:</label>
+            {{ form.username }}
+        </div>
+
+        <div class="mb-3">
+            <label>Email:</label>
+            {{ form.email }}
+        </div>
+
+
+        <div class="mb-3">
+            <label>Новий аватар:</label>
+            {{ form.avatar }}
+        </div>
+
+        <div class="mb-3">
+            <label>Телефон:</label>
+            {{ form.phone }}
+        </div>
+
+        <div class="mb-3">
+            <label>Адреса:</label>
+            {{ form.address }}
+        </div>
+
+        <button class="btn btn-primary">
+            💾 Зберегти
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

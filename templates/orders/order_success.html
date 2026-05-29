@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container text-center mt-5">
+
+    <h1>🎉 Замовлення успішно оформлено!</h1>
+
+    <p>Дякуємо за ваше замовлення 🍔</p>
+
+    <a href="{% url 'menu' %}" class="btn btn-primary mt-3">
+        Повернутись до меню
+    </a>
+
+    <a href="{% url 'cart' %}" class="btn btn-secondary mt-3">
+        До кошика
+    </a>
+
+</div>
+
+{% endblock %}

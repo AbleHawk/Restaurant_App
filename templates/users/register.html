@@ -1,0 +1,49 @@
+{# ГПТ допоміг з дизайном #}
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5" style="max-width: 500px;">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h2 class="text-center mb-4">
+                📝 Реєстрація
+            </h2>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit"
+                        class="btn btn-success w-100">
+
+                    Зареєструватися
+
+                </button>
+
+            </form>
+
+            <hr>
+
+            <p class="text-center">
+
+                Вже є акаунт?
+
+                <a href="{% url 'login' %}">
+                    Увійти
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

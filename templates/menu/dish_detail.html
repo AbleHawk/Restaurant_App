@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-6">
+
+        <img src="{{ dish.image.url }}"
+             class="img-fluid rounded">
+
+    </div>
+
+    <div class="col-md-6">
+
+        <h1>{{ dish.name }}</h1>
+
+        <p>{{ dish.description }}</p>
+
+        <h4>{{ dish.price }} ₴</h4>
+
+        <p>
+            <strong>Інгредієнти:</strong>
+            {{ dish.ingredients }}
+        </p>
+
+        <form method="post"
+              action="{% url 'add_to_cart' dish.id %}">
+
+            {% csrf_token %}
+
+            <button class="btn btn-success">
+                🛒 Додати в кошик
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<hr>
+
+<h3>⭐ Відгуки</h3>
+
+{% for review in reviews %}
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <h5>{{ review.user.username }}</h5>
+
+        <div>
+
+            {% for i in "12345" %}
+
+                <span style="color: {% if forloop.counter <= review.rating %}gold{% else %}#ccc{% endif %}; font-size: 18px;">
+                    ★
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+        <p>{{ review.comment }}</p>
+
+    </div>
+</div>
+
+{% empty %}
+
+<p>Немає відгуків</p>
+
+{% endfor %}
+
+<a href="{% url 'add_review' dish.id %}"
+   class="btn btn-primary">
+
+    Додати відгук
+
+</a>
+{% endblock %}

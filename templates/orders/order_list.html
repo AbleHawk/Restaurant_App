@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>📦 Мої замовлення</h1>
+
+{% for order in orders %}
+
+<div class="card mb-3">
+
+    <div class="card-body">
+
+        <h5>Замовлення #{{ order.id }}</h5>
+
+        <p>Статус: {{ order.status }}</p>
+
+        <p>Дата: {{ order.created_at }}</p>
+
+        <a href="{% url 'order_detail' order.id %}"
+           class="btn btn-primary">
+
+            Деталі
+
+        </a>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<p>У вас ще немає замовлень</p>
+
+{% endfor %}
+
+{% endblock %}
